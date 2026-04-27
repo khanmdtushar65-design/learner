@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learner Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .question {
+      margin: 15px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #007bff;
+    }
+
+    .result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>🧠 English Quiz</h2>
+
+  <div class="question">
+    <p>1. What is the correct form?</p>
+    <input type="radio" name="q1" value="0"> She go to school<br>
+    <input type="radio" name="q1" value="1"> She goes to school<br>
+  </div>
+
+  <div class="question">
+    <p>2. Choose correct word:</p>
+    <input type="radio" name="q2" value="1"> Beautiful<br>
+    <input type="radio" name="q2" value="0"> Beautifull<br>
+  </div>
+
+  <div class="question">
+    <p>3. Fill: I ___ eating now.</p>
+    <input type="radio" name="q3" value="1"> am<br>
+    <input type="radio" name="q3" value="0"> is<br>
+  </div>
+
+  <button onclick="calculateScore()">Submit</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateScore() {
+  let score = 0;
+  let total = 3;
+
+  let q1 = document.querySelector('input[name="q1"]:checked');
+  let q2 = document.querySelector('input[name="q2"]:checked');
+  let q3 = document.querySelector('input[name="q3"]:checked');
+
+  if (q1) score += Number(q1.value);
+  if (q2) score += Number(q2.value);
+  if (q3) score += Number(q3.value);
+
+  let resultText = "Your Score: " + score + "/" + total;
+
+  if(score === total){
+    resultText += " 🎉 Excellent!";
+  } else if(score >= 2){
+    resultText += " 👍 Good Job!";
+  } else {
+    resultText += " 😅 Keep Practicing!";
+  }
+
+  document.getElementById("result").innerText = resultText;
+}
+</script>
+
+</body>
+</html>
